@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REZZ XMODZ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a081c, #1a1736, #0f0d1f);
+            color: #f0f0f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(15, 15, 25, 0.85);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(110, 69, 226, 0.2);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            width: 180px;
+            height: auto;
+            border-radius: 50%;
+            box-shadow: 0 0 25px rgba(110, 69, 226, 0.7);
+            transition: transform 0.5s ease;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+        
+        .title {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .title h1 {
+            font-size: 2.8rem;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 0 0 15px rgba(110, 69, 226, 0.9), 0 0 25px rgba(110, 69, 226, 0.6);
+            animation: glow 1.5s infinite alternate;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        
+        .title::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #6e45e2, #a95cf1, #6e45e2, transparent);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1rem;
+            color: #d0d0d0;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 14px 15px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(25, 25, 35, 0.9);
+            color: #fff;
+            font-size: 1rem;
+            border: 1px solid rgba(110, 69, 226, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #8a53ff;
+            box-shadow: 0 0 15px rgba(110, 69, 226, 0.6);
+        }
+        
+        .switch-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .switch-group {
+            display: flex;
+            align-items: center;
+            background: rgba(35, 35, 45, 0.7);
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(110, 69, 226, 0.3);
+        }
+        
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+            margin-right: 10px;
+        }
+        
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #222;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background: linear-gradient(90deg, #6e45e2, #8a53ff);
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        
+        .switch-group label {
+            color: #d0d0d0;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #6e45e2, #8a53ff);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(110, 69, 226, 0.4);
+        }
+        
+        .btn:hover {
+            background: linear-gradient(90deg, #8a53ff, #a95cf1);
+            box-shadow: 0 0 20px rgba(110, 69, 226, 0.8);
+            transform: translateY(-3px);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 10px rgba(110, 69, 226, 0.6);
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            justify-content: space-between;
+            margin: 25px 0;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            background: rgba(35, 35, 45, 0.7);
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(110, 69, 226, 0.3);
+        }
+        
+        .checkbox-item input {
+            margin-right: 8px;
+            width: 18px;
+            height: 18px;
+            accent-color: #6e45e2;
+        }
+        
+        .checkbox-item label {
+            color: #d0d0d0;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: rgba(20, 20, 30, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 0 40px rgba(110, 69, 226, 0.6);
+            border: 1px solid rgba(110, 69, 226, 0.4);
+            animation: modalFade 0.5s ease;
+        }
+        
+        .modal-title {
+            color: #fff;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(110, 69, 226, 0.9);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .modal-result {
+            background: rgba(30, 30, 40, 0.9);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: left;
+            border: 1px solid rgba(110, 69, 226, 0.3);
+        }
+        
+        .modal-result p {
+            margin: 10px 0;
+            font-size: 1rem;
+            color: #d0d0d0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .close-btn {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: linear-gradient(90deg, #6e45e2, #8a53ff);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(110, 69, 226, 0.4);
+        }
+        
+        .close-btn:hover {
+            background: linear-gradient(90deg, #8a53ff, #a95cf1);
+            box-shadow: 0 0 15px rgba(110, 69, 226, 0.7);
+            transform: translateY(-2px);
+        }
+        
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px rgba(110, 69, 226, 0.7), 0 0 10px rgba(110, 69, 226, 0.5);
+            }
+            to {
+                text-shadow: 0 0 15px rgba(110, 69, 226, 0.9), 0 0 25px rgba(110, 69, 226, 0.7), 0 0 35px rgba(110, 69, 226, 0.5);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes modalFade {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+            opacity: 0;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-1000%) translateX(100%) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <!-- Halaman Login -->
+        <div class="page active" id="login-page">
+            <div class="logo-container">
+                <img src="https://i.postimg.cc/hGTkzTWf/LOGO-REZZ-XITERZ.png" alt="REZZ XMODZ Logo" class="logo">
+            </div>
+            
+            <div class="title">
+                <h1>REZZ XMODZ</h1>
+            </div>
+            
+            <div class="input-group">
+                <label for="username">USERNAME</label>
+                <input type="text" id="username" value="REZZ" readonly>
+            </div>
+            
+            <div class="input-group">
+                <label for="password">PASSWORD</label>
+                <input type="password" id="password" value="********">
+            </div>
+            
+            <div class="switch-container">
+                <div class="switch-group">
+                    <label class="switch">
+                        <input type="checkbox" id="show-password">
+                        <span class="slider"></span>
+                    </label>
+                    <label for="show-password">SHOW PASSWORD</label>
+                </div>
+                
+                <div class="switch-group">
+                    <label class="switch">
+                        <input type="checkbox" id="save-data" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <label for="save-data">SAVE DATA</label>
+                </div>
+            </div>
+            
+            <button class="btn" id="login-btn">LOGIN</button>
+        </div>
+        
+        <!-- Halaman Hack -->
+        <div class="page" id="hack-page">
+            <div class="logo-container">
+                <img src="https://i.postimg.cc/hGTkzTWf/LOGO-REZZ-XITERZ.png" alt="REZZ XMODZ Logo" class="logo">
+            </div>
+            
+            <div class="title">
+                <h1>REZZ XMODZ</h1>
+            </div>
+            
+            <div class="input-group">
+                <label for="uid-target">MASUKAN UID TARGET</label>
+                <input type="text" id="uid-target">
+            </div>
+            
+            <div class="input-group">
+                <label for="name-target">MASUKAN NAME TARGET</label>
+                <input type="text" id="name-target">
+            </div>
+            
+            <div class="checkbox-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="google" name="platform" checked>
+                    <label for="google">GOOGLE</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="facebook" name="platform">
+                    <label for="facebook">FACEBOOK</label>
+                </div>
+            </div>
+            
+            <button class="btn" id="hack-btn">HACK TARGET</button>
+        </div>
+    </div>
+    
+    <!-- Modal Hasil Hack -->
+    <div class="modal" id="result-modal">
+        <div class="modal-content">
+            <h2 class="modal-title">REZZ XMODZ</h2>
+            <p style="color: #a95cf1; text-shadow: 0 0 10px rgba(110, 69, 226, 0.7); margin-bottom: 15px; text-transform: uppercase;">SUSCES HACK REZZ999</p>
+            <p style="color: #d0d0d0; text-transform: uppercase; letter-spacing: 1px;">DATA LOGIN</p>
+            
+            <div class="modal-result">
+                <p>GMAIL: <span id="result-email"></span></p>
+                <p>PASSWORD: <span id="result-password"></span></p>
+            </div>
+            
+            <button class="close-btn" id="close-modal">TUTUP</button>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const loginPage = document.getElementById('login-page');
+        const hackPage = document.getElementById('hack-page');
+        const showPasswordCheckbox = document.getElementById('show-password');
+        const passwordInput = document.getElementById('password');
+        const loginBtn = document.getElementById('login-btn');
+        const hackBtn = document.getElementById('hack-btn');
+        const resultModal = document.getElementById('result-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+        const resultEmail = document.getElementById('result-email');
+        const resultPassword = document.getElementById('result-password');
+        
+        // Toggle show password
+        showPasswordCheckbox.addEventListener('change', function() {
+            passwordInput.type = this.checked ? 'text' : 'password';
+        });
+        
+        // Login button click
+        loginBtn.addEventListener('click', function() {
+            loginPage.classList.remove('active');
+            hackPage.classList.add('active');
+            
+            // Animasi partikel saat pindah halaman
+            createParticles(30);
+        });
+        
+        // Hack button click
+        hackBtn.addEventListener('click', function() {
+            // Generate random email and password
+            const randomEmail = generateRandomString(10) + '@gmail.com';
+            const randomPassword = generateRandomString(12);
+            
+            // Set hasil di modal
+            resultEmail.textContent = randomEmail;
+            resultPassword.textContent = randomPassword;
+            
+            // Tampilkan modal
+            resultModal.style.display = 'flex';
+            
+            // Animasi partikel saat hack
+            createParticles(50);
+        });
+        
+        // Close modal
+        closeModalBtn.addEventListener('click', function() {
+            resultModal.style.display = 'none';
+        });
+        
+        // Fungsi untuk membuat string acak
+        function generateRandomString(length) {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            let result = '';
+            for (let i = 0; i < length; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
+        }
+        
+        // Fungsi untuk membuat partikel
+        function createParticles(count) {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Ukuran acak
+                const size = Math.random() * 8 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Posisi acak
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                
+                // Warna dengan variasi ungu
+                const hue = 260 + Math.floor(Math.random() * 40) - 20;
+                const saturation = 70 + Math.floor(Math.random() * 20);
+                const lightness = 50 + Math.floor(Math.random() * 20);
+                particle.style.backgroundColor = `hsla(${hue}, ${saturation}%, ${lightness}%, ${0.6 + Math.random() * 0.4})`;
+                
+                // Animasi dengan durasi acak
+                const duration = Math.random() * 10 + 10;
+                const delay = Math.random() * 5;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${delay}s`;
+                
+                particlesContainer.appendChild(particle);
+                
+                // Hapus partikel setelah animasi selesai
+                setTimeout(() => {
+                    if (particle.parentNode) {
+                        particle.remove();
+                    }
+                }, (duration + delay) * 1000);
+            }
+        }
+        
+        // Buat partikel latar belakang saat halaman dimuat
+        window.addEventListener('load', function() {
+            createParticles(20);
+            
+            // Tambah partikel secara berkala
+            setInterval(() => {
+                createParticles(5);
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
